@@ -13,7 +13,7 @@ RepOff has no accounts, no ads and no server of its own. What you put in the app
 
 - The camera video. It's read while you exercise, and never saved or sent.
 - Your alarms and settings
-- The name, age and gender you enter during setup
+- The name you enter during setup
 - Your exercise history and stats
 - A short log of when alarms rang, used to find faults
 
@@ -41,7 +41,7 @@ RepOff counts reps with MediaPipe, a library made by Google. When your phone is 
 
 - Video or pictures
 - Body positions or rep counts
-- Your name, age or gender
+- Your name
 - Your alarms or stats
 - An ID for you or your phone
 
