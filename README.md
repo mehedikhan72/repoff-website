@@ -12,3 +12,6 @@ The RepOff website: plain HTML built with [Eleventy](https://www.11ty.dev).
 - App screenshots: `src/img/*.webp`, from the simulator with `-demoData`
 
 The privacy page must match what the app does: see `ios/docs/app-store.md`.
+
+Publishing: every push to `main` goes live through GitHub Pages
+(`.github/workflows/deploy.yml`).
