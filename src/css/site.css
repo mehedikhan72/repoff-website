@@ -78,18 +78,24 @@ dialog button { width: 100%; min-height: 3.25rem; border: 0; border-radius: 16px
   7%, 15%, 23%, 30% { transform: rotate(5deg); }
 }
 
-.morning { padding: 6rem var(--edge); }
-.split { display: grid; grid-template-columns: 1fr 20rem; gap: 3rem 5rem; align-items: center; margin-top: 3rem; }
-.times { list-style: none; padding: 0; display: grid; gap: 2.25rem; }
-.no-footage .times { grid: repeat(2, auto) / auto-flow 1fr; gap: 2.75rem 5rem; }
+/* The film beside the steps; on a phone it comes first, under the heading. */
+.morning { padding: 6rem var(--edge); display: grid; grid-template: auto 1fr / 1fr clamp(15rem, 30vw, 20rem); gap: 3rem clamp(2.5rem, 6vw, 5rem); }
+.film { grid-area: 1 / 2 / span 2; position: relative; }
+.film video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 28px; background: var(--mint); }
+.film.paused video { cursor: pointer; }
+.film.paused::before { content: ""; position: absolute; z-index: 1; left: 50%; top: calc(50% - 1.9rem); translate: -50% -50%; width: 5rem; height: 5rem; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230a7e43' stroke='%230a7e43' stroke-width='2' stroke-linejoin='round' d='M8.5 6v12L18 12z'/%3E%3C/svg%3E") center / 60% no-repeat; pointer-events: none; }
+.bar { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-top: 0.75rem; }
+.bar p { font-size: 0.875rem; line-height: 1.35; color: var(--soft); text-wrap: balance; margin-left: 0.25rem; }
+.bar button { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: var(--mint); color: var(--green); touch-action: manipulation; }
+.bar button[hidden] { display: none; }
+.bar button:active { background: var(--green); color: #fff; }
+.bar path { fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#sound path + path { fill: none; stroke-width: 2; }
+.paused #play .on, .film:not(.paused) #play .off, #sound[aria-pressed="false"] .on, #sound[aria-pressed="true"] .off { display: none; }
+.times { list-style: none; padding: 0; display: grid; gap: 2.25rem; align-content: start; }
 .times li { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; }
 .times p { color: var(--soft); max-width: 30rem; margin-top: 0.3rem; }
 time { font-size: 2.35rem; line-height: 1; letter-spacing: -0.02em; color: var(--green); font-variant-numeric: tabular-nums; }
-.no-footage { grid-template-columns: 1fr; }
-.guide video { width: 100%; height: auto; aspect-ratio: 300 / 380; border-radius: 24px; background: var(--mint); }
-.pick { display: flex; margin-top: 0.9rem; padding: 4px; border-radius: 14px; background: var(--mint); }
-.pick button { flex: 1; min-height: 2.75rem; border: 0; border-radius: 10px; background: none; color: var(--ink); font-size: 1rem; font-weight: 600; }
-.pick [aria-pressed="true"] { background: #fff; }
 
 .screens { background: var(--pale); padding: 6rem var(--edge) 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 5rem; }
 /* Phones stand on the bottom edge, cut off below what matters. */
@@ -143,16 +149,16 @@ section:not(.yearly) > .amount { font-size: clamp(2rem, 4vw, 2.6rem); }
   .foot p:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; }
   .foot a { margin-right: 0; }
   .morning, .screens, .asked { padding-block: 4rem; }
-  .split, .asked dl { grid-template-columns: 1fr; }
-  .no-footage .times { grid: auto-flow / 1fr; gap: 2.25rem; }
+  .asked dl { grid-template-columns: 1fr; }
   .page .pair { grid-template-columns: 1fr; }
-  .guide { width: min(100%, 20rem); justify-self: center; }
   .times li { grid-template-columns: 5.5rem 1fr; }
   time { font-size: 1.8rem; }
   .screens { padding-bottom: 0; gap: 3rem 2rem; }
 }
 @media (max-width: 38rem) {
   .screens, .plans { grid-template-columns: 1fr; }
+  .morning { grid-template: none; gap: 2rem; }
+  .film { grid-area: auto; width: min(100%, 22rem); justify-self: center; }
   .plans .yearly { border-radius: 24px 24px 0 0; }
   .plans section { border-radius: 0 0 24px 24px; }
   .top nav { gap: 1rem; }

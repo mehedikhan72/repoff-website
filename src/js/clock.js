@@ -45,15 +45,3 @@ function rep() {
 $("try").hidden = false;
 $("rep").addEventListener("click", rep);
 show();
-
-// The exercise clips further down (only there once site.footage is on).
-for (const button of document.querySelectorAll("[data-ex]")) {
-  button.addEventListener("click", () => {
-    const clip = $("clip"), ex = button.dataset.ex;
-    clip.poster = `/video/${ex}.webp`;
-    clip.src = `/video/${ex}.mp4`;
-    clip.ariaLabel = `Someone doing ${ex === "squat" ? "squats" : "push-ups"} in front of a phone running RepOff`;
-    for (const b of document.querySelectorAll("[data-ex]")) b.setAttribute("aria-pressed", String(b === button));
-  });
-}
-if (still && $("clip")) { $("clip").pause(); $("clip").controls = true; }

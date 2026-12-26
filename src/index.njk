@@ -43,24 +43,20 @@ bodyClass: home
 
 <section class="morning">
   <h2>What 6:30 looks like</h2>
-  <div class="split{% if not site.footage %} no-footage{% endif %}">
-    <ol class="times">
-      <li><time>6:30</time><div><h3>It rings</h3><p>On the lock screen, like any alarm. Stop only quiets it for a second, then RepOff picks it up again.</p></div></li>
-      <li><time>6:31</time><div><h3>You stand the phone on the floor</h3><p>Lean it on something, facing you, and step back until it can see you.</p></div></li>
-      <li><time>6:32</time><div><h3>You do your reps</h3><p>It counts out loud, so you never have to look at the screen. Half reps don’t count.</p></div></li>
-      <li><time>6:33</time><div><h3>It’s quiet, and you’re up</h3><p>You choose how many it takes, from 1 to 50.</p></div></li>
-    </ol>
-    {# Real footage goes here: one short, silent, looping clip per exercise. See README. #}
-    {%- if site.footage %}
-    <div class="guide">
-      <video id="clip" src="/video/pushup.mp4" poster="/video/pushup.webp" width="600" height="760" muted loop playsinline autoplay aria-label="Someone doing push-ups in front of a phone running RepOff"></video>
-      <div class="pick" role="group" aria-label="Exercise">
-        <button type="button" data-ex="pushup" aria-pressed="true">Push-ups</button>
-        <button type="button" data-ex="squat" aria-pressed="false">Squats</button>
-      </div>
+  <div class="film" id="film">
+    <video id="clip" src="/video/film.mp4" poster="/video/film.webp" width="720" height="1280" preload="none" muted loop playsinline controls aria-label="A phone rings at 6:30. Two people do push-ups and squats while it counts, then the alarm turns off."></video>
+    <div class="bar">
+      <button type="button" id="play" aria-label="Play the video" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="off" d="M8 5.5v13l10.5-6.5z"/><path class="on" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+      <button type="button" id="sound" aria-label="Sound" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5v5h3.2l4.8 4v-13l-4.8 4z"/><path class="off" d="m15.5 9.5 5 5m0-5-5 5"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.7a7.5 7.5 0 0 1 0 10.6"/></svg></button>
+      <p>The people in this video were made with AI.</p>
     </div>
-    {%- endif %}
   </div>
+  <ol class="times">
+    <li><time>6:30</time><div><h3>It rings</h3><p>On the lock screen, like any alarm. Stop only quiets it for a second, then RepOff picks it up again.</p></div></li>
+    <li><time>6:31</time><div><h3>You stand the phone on the floor</h3><p>Lean it on something, facing you, and step back until it can see you.</p></div></li>
+    <li><time>6:32</time><div><h3>You do your reps</h3><p>It counts out loud, so you never have to look at the screen. Half reps don’t count.</p></div></li>
+    <li><time>6:33</time><div><h3>It’s quiet, and you’re up</h3><p>You choose how many it takes, from 1 to 50.</p></div></li>
+  </ol>
 </section>
 
 <section class="screens">
@@ -84,3 +80,4 @@ bodyClass: home
   </dl>
 </section>
 <script src="/js/clock.js" defer></script>
+<script src="/js/film.js" defer></script>

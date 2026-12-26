@@ -11,23 +11,33 @@ The RepOff website: plain HTML built with [Eleventy](https://www.11ty.dev).
 - `src/_data/site.json` address, contact email, prices, and the App Store and
   Google Play links. While a link is empty, its button says "Not out yet".
 - `src/js/clock.js` the clock in the header that does push-ups
+- `src/js/film.js` play, pause and sound for the film
 - `src/img/share.png` the picture shown when someone shares the link. It's
   drawn by hand from the header: redo it if the header changes.
 - App screenshots: `src/img/*.webp`, from the simulator with `-demoData`
 
 The privacy page must match what the app does: see `ios/docs/app-store.md`.
 
-## To do: real footage
+## The film
 
-The front page has a place for real people doing push-ups and squats with
-RepOff, beside "What 6:30 looks like". Until the clips exist, the steps fill the
-space. The clock in the header stays; the drawn person doesn't come back.
+`src/video/film.mp4` is the promo film without its end card (the page already
+says all that), beside "What 6:30 looks like". `src/js/film.js` plays it muted
+while it's on screen. The people in it are AI, so the line under it saying so has
+to stay.
 
-1. Film one clip per exercise with the app counting, 5-10 s, portrait, a clean
-   loop, no sound. Get written permission from whoever is in it.
-2. Save `src/video/pushup.mp4`, `squat.mp4` (600x760, under about 1 MB each)
-   and a still of each as `pushup.webp`, `squat.webp`.
-3. Set `"footage": true` in `src/_data/site.json`.
+The master is `../video/repoff-promo-v7.mp4`. To make the web copy again, after
+a change to the film (60 fps, or the confetti stutters):
+
+    ffmpeg -t 13.5 -i ../video/repoff-promo-v7.mp4 -filter_complex "
+      [0:v]scale=720:1280:flags=lanczos:in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p,
+        setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709,split[a][b];
+      [b]trim=end_frame=1,tpad=stop_mode=clone:stop_duration=0.6[first];
+      [a][first]xfade=duration=0.5:offset=13[v];
+      [0:a]afade=in:d=0.05,afade=out:st=13.1:d=0.4[s]" \
+      -map "[v]" -map "[s]" -t 13.5 -pix_fmt yuv420p -c:v libx264 -preset veryslow -refs 4 -crf 21 \
+      -c:a aac -b:a 96k -movflags +faststart -y src/video/film.mp4
+    ffmpeg -ss 1.5 -i src/video/film.mp4 -frames:v 1 /tmp/poster.png
+    cwebp -q 72 /tmp/poster.png -o src/video/film.webp
 
 ## Publishing
 
