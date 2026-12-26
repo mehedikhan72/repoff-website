@@ -1,0 +1,13 @@
+{
+  "name": "repoff-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@fontsource/m-plus-rounded-1c": "^6.0.0"
+  }
+}

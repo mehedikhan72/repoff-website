@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Placement-guide animation for the iOS app. The character code is copied
+     verbatim from RepOff-Engine/design/prototype.html (lines 453-556); keep it
+     in sync, or replace with bundled animations (design/README). -->
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}svg{display:block;width:100%;height:100%}</style></head>
+<body><svg id="guide-anim" viewBox="0 0 300 380" preserveAspectRatio="xMidYMid meet"></svg>
+<script>
+const params = new URLSearchParams(location.search);
+const EXERCISE = params.get('ex') === 'squat' ? 'squat' : 'pushup';
+const LOOKNAME = params.get('look') === 'female' ? 'female' : 'male';
+function lookOf() { return LOOKNAME; }
+const LOOK = { skin: '#F2CDB0', hair: '#8E3E22', mHair: 'spiky', fHair: 'bob', shirt: '#0E9F55', pants: '#174A30', shoe: '#F2F5F3' };
+const hex2rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const rgb2hex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+// t > 0 mixes toward white, t < 0 toward black.
+const shade = (h, t) => rgb2hex(hex2rgb(h).map((v) => (t >= 0 ? v + (255 - v) * t : v * (1 + t))));
+
+function joints(ex, dip, girl) {
+  const l = (a, b) => a + (b - a) * dip;
+  let J;
+  if (ex === 'squat') J = {
+    head: [150, l(84, 166)], ls: [116, l(128, 208)], rs: [184, l(128, 208)],
+    le: [108, l(176, 230)], re: [192, l(176, 230)], lw: [l(110, 128), l(222, 244)], rw: [l(190, 172), l(222, 244)],
+    lh: [l(132, 120), l(220, 280)], rh: [l(168, 180), l(220, 280)], lk: [l(131, 94), 288], rk: [l(169, 206), 288],
+    la: [128, 348], ra: [172, 348] };
+  else J = {
+    head: [150, l(188, 240)], ls: [l(110, 100), l(216, 266)], rs: [l(190, 200), l(216, 266)],
+    le: [l(100, 66), l(270, 290)], re: [l(200, 234), l(270, 290)], lw: [90, 322], rw: [210, 322],
+    lh: [l(138, 134), l(252, 286)], rh: [l(162, 166), l(252, 286)], lk: [l(143, 141), l(281, 293)], rk: [l(157, 159), l(281, 293)],
+    la: [146, 299], ra: [154, 299] };
+  if (girl) {
+    const sh = ex === 'squat' ? 7 : 6, hp = ex === 'squat' ? 7 : 4;
+    J.ls[0] += sh; J.rs[0] -= sh; J.le[0] += sh * 0.6; J.re[0] -= sh * 0.6; J.lh[0] -= hp; J.rh[0] += hp; J.lk[0] -= hp * 0.5; J.rk[0] += hp * 0.5;
+  }
+  return J;
+}
+
+const CAP = 'M-30,4 C-32,-22 -16,-34 0,-34 C16,-34 32,-22 30,4 C26,-6 22,-12 14,-14 C6,-16 -6,-16 -14,-14 C-22,-12 -26,-6 -30,4 Z';
+const PART = 'M-31,8 C-33,-20 -16,-35 0,-34 C16,-35 33,-20 31,8 C27,-6 14,-18 2,-22 L0,-15 L-2,-22 C-14,-18 -27,-6 -31,8 Z';
+const path = (d, f, s) => `<path d="${d}" fill="${f}" stroke="${s}" stroke-width="1.5" stroke-linejoin="round"/>`;
+const HAIR = {
+  spiky: (f, s, hl) => ({ front: path('M-30,4 L-33,-10 L-29,-24 L-36,-30 L-22,-34 L-20,-44 L-8,-38 L-2,-50 L6,-38 L16,-47 L19,-34 L31,-38 L28,-24 L35,-16 L30,-4 L26,-12 L20,-6 L15,-15 L9,-8 L2,-17 L-5,-9 L-11,-18 L-17,-8 L-23,-15 L-27,-2 Z', f, s)
+    + `<path d="M-14,-30 l6,-9 M4,-34 l4,-8 M-22,-22 l4,-6" stroke="${hl}" stroke-width="2" stroke-linecap="round"/>` }),
+  bob: (f, s, hl) => ({
+    back: path('M-30,-16 C-41,-4 -41,18 -37,30 L-19,30 L-19,10 L19,10 L19,30 L37,30 C41,18 41,-4 30,-16 Z', f, s),
+    front: path('M-31,4 C-33,-22 -17,-35 0,-35 C17,-35 33,-22 31,4 L27,-6 L-27,-6 Z', f, s) + `<path d="M-16,-28 q12,-6 26,-3" stroke="${hl}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>` }),
+};
+function character(ex, dip, look = lookOf()) {
+  const girl = look === 'female', o = LOOK, u = 'g', J = joints(ex, dip, girl);
+  const sk = o.skin, sh = o.shirt, pa = o.pants;
+  const defs = `<defs>
+    <linearGradient id="${u}Skin" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="240" y2="0"><stop offset="0" stop-color="${shade(sk, 0.25)}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${shade(sk, -0.18)}"/></linearGradient>
+    <linearGradient id="${u}Shirt" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="220" y2="0"><stop offset="0" stop-color="${shade(sh, 0.28)}"/><stop offset=".5" stop-color="${sh}"/><stop offset="1" stop-color="${shade(sh, -0.3)}"/></linearGradient>
+    <linearGradient id="${u}Pants" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="210" y2="0"><stop offset="0" stop-color="${shade(pa, 0.15)}"/><stop offset=".5" stop-color="${pa}"/><stop offset="1" stop-color="${shade(pa, -0.35)}"/></linearGradient>
+    <radialGradient id="${u}Head" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${shade(sk, 0.32)}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${shade(sk, -0.2)}"/></radialGradient>
+    <linearGradient id="${u}Hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(o.hair, 0.2)}"/><stop offset="1" stop-color="${shade(o.hair, -0.3)}"/></linearGradient>
+    <radialGradient id="${u}Shoe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${shade(o.shoe, 0.2)}"/><stop offset="1" stop-color="${o.shoe}"/></radialGradient>
+    <filter id="${u}Soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>`;
+  const SKIN = `url(#${u}Skin)`, SHIRT = `url(#${u}Shirt)`, PANTS = `url(#${u}Pants)`, SHOE = `url(#${u}Shoe)`, SOFT = `url(#${u}Soft)`;
+  const seg = (a, b, w, c) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const limb = (a, b, w, c, shine = 0.22) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len, off = w * 0.22 * (nx < 0 ? 1 : -1);
+    return seg(a, b, w, c) + `<line x1="${a[0] + nx * off}" y1="${a[1] + ny * off}" x2="${b[0] + nx * off}" y2="${b[1] + ny * off}" stroke="#FFFFFF" stroke-opacity="${shine}" stroke-width="${w * 0.22}" stroke-linecap="round"/>`;
+  };
+  const mid = (a, b, k = 0.45) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  const hand = (w) => `<ellipse cx="${w[0]}" cy="${w[1]}" rx="12" ry="${ex === 'squat' ? 11 : 7}" fill="${SKIN}"/>`;
+  const arm = (s, e, w) => limb(s, e, 19, SKIN) + limb(e, w, 17, SKIN) + limb(s, mid(s, e), 25, SHIRT, 0.18) + hand(w);
+  const [hx, hy] = J.head;
+  const hairFill = `url(#${u}Hair)`, hairLine = shade(o.hair, -0.45), hairHl = shade(o.hair, 0.35);
+  const hair = HAIR[girl ? o.fHair : o.mHair](hairFill, hairLine, hairHl, o.tie || '#0E9F55');
+  const at = (svg) => (svg ? `<g transform="translate(${hx},${hy})">${svg}</g>` : '');
+  const eyeC = '#1B1512';
+  const eye = (x) => `<ellipse cx="${x}" cy="${hy + 4}" rx="3.4" ry="3.8" fill="${eyeC}"/><circle cx="${x + 1.2}" cy="${hy + 2.6}" r="1.1" fill="#FFFFFF"/>`
+    + (girl ? `<path d="M${x + (x < hx ? -3 : 3)},${hy + 2} l${x < hx ? -2.6 : 2.6},-0.8" stroke="${eyeC}" stroke-width="1.4" stroke-linecap="round"/>` : '');
+  const head = `${ex === 'squat' ? `<rect x="${hx - 9}" y="${hy + 18}" width="18" height="16" rx="6" fill="${shade(sk, -0.2)}"/>` : ''}
+    ${at(hair.back)}
+    <circle cx="${hx - 27}" cy="${hy + 4}" r="7" fill="${shade(sk, -0.1)}"/><circle cx="${hx + 27}" cy="${hy + 4}" r="7" fill="${shade(sk, -0.2)}"/>
+    <circle cx="${hx}" cy="${hy}" r="28" fill="url(#${u}Head)"/>
+    <ellipse cx="${hx - 14}" cy="${hy + 12}" rx="5" ry="3" fill="#E88A7A" opacity=".3"/><ellipse cx="${hx + 14}" cy="${hy + 12}" rx="5" ry="3" fill="#E88A7A" opacity=".3"/>
+    ${at(hair.front)}${eye(hx - 10)}${eye(hx + 10)}
+    <path d="M${hx - 7},${hy + 15} q7,4 14,0" stroke="${shade(sk, -0.38)}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  const chest = ex === 'squat' ? [J.lh, J.rh] : [[J.lh[0] - 4, J.ls[1] + (J.lh[1] - J.ls[1]) * 0.45], [J.rh[0] + 4, J.rs[1] + (J.rh[1] - J.rs[1]) * 0.45]];
+  const waistIn = ex === 'squat' ? (girl ? 9 : 2) : 0;
+  const wl = [J.ls[0] + (chest[0][0] - J.ls[0]) * 0.58 + waistIn, J.ls[1] + (chest[0][1] - J.ls[1]) * 0.58];
+  const wr = [J.rs[0] + (chest[1][0] - J.rs[0]) * 0.58 - waistIn, J.rs[1] + (chest[1][1] - J.rs[1]) * 0.58];
+  const torso = `<path d="M${J.ls[0]},${J.ls[1]} L${J.rs[0]},${J.rs[1]} Q${wr[0]},${wr[1]} ${chest[1][0] + 4},${chest[1][1]} L${chest[0][0] - 4},${chest[0][1]} Q${wl[0]},${wl[1]} ${J.ls[0]},${J.ls[1]} Z" fill="${SHIRT}" stroke="${SHIRT}" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M${hx - 12},${J.ls[1] - 2} q12,10 24,0" stroke="${shade(sh, -0.25)}" stroke-width="3" fill="none"/>`;
+  if (ex === 'squat') {
+    const shoe = (a, dx) => `<ellipse cx="${a[0] + dx}" cy="${a[1] + 6}" rx="17" ry="9" fill="${SHOE}"/>`;
+    const legs = limb(J.lh, J.lk, 28, PANTS, 0.1) + limb(J.lk, J.la, 23, PANTS, 0.1) + limb(J.rh, J.rk, 28, PANTS, 0.1) + limb(J.rk, J.ra, 23, PANTS, 0.1) + shoe(J.la, -4) + shoe(J.ra, 4);
+    return `${defs}<ellipse cx="150" cy="360" rx="74" ry="12" fill="#000" opacity=".22" filter="${SOFT}"/>${legs}${torso}${head}${arm(J.ls, J.le, J.lw)}${arm(J.rs, J.re, J.rw)}`;
+  }
+  const shadow = `<ellipse cx="150" cy="316" rx="${94 - 12 * dip}" ry="14" fill="#000" opacity=".2" filter="${SOFT}"/>`;
+  const legs = seg(J.lh, J.lk, 16, shade(pa, 0.12)) + seg(J.lk, J.la, 10, shade(pa, 0.2)) + seg(J.rh, J.rk, 16, shade(pa, 0.04)) + seg(J.rk, J.ra, 10, shade(pa, 0.12))
+    + `<ellipse cx="${J.la[0] - 1}" cy="${J.la[1] + 2}" rx="5.5" ry="3.5" fill="${SHOE}"/><ellipse cx="${J.ra[0] + 1}" cy="${J.ra[1] + 2}" rx="5.5" ry="3.5" fill="${SHOE}"/>`;
+  const back = `<path d="M${J.ls[0] + 6},${J.ls[1]} L${J.rs[0] - 6},${J.rs[1]} L${J.rh[0] + 2},${J.rh[1]} L${J.lh[0] - 2},${J.lh[1]} Z" fill="${shade(sh, -0.32)}" stroke="${shade(sh, -0.32)}" stroke-width="12" stroke-linejoin="round"/>`;
+  const ao = `<ellipse cx="${hx}" cy="${hy + 26}" rx="24" ry="8" fill="#000" opacity=".18" filter="${SOFT}"/>`;
+  return `${defs}${shadow}${legs}${back}${torso}${arm(J.ls, J.le, J.lw)}${arm(J.rs, J.re, J.rw)}${ao}${head}`;
+}
+
+// The camera feed: a dim room and the person.
+function figure(ex, dip) {
+  return `<defs><linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5CEC8"/><stop offset=".64" stop-color="#9DA8A0"/><stop offset=".64" stop-color="#7C8780"/><stop offset="1" stop-color="#626C66"/></linearGradient></defs>
+    <rect width="300" height="400" fill="url(#room)"/>${ex === 'squat' ? '' : '<rect y="296" width="300" height="104" fill="#6F7A73"/>'}<rect x="28" y="36" width="72" height="116" rx="4" fill="#EEF2EF" opacity=".5"/>
+    ${character(ex, dip)}`;
+}
+// The placement guide scene: a bright room, the person alone, looping reps.
+function guideScene(ex, dip) {
+  const floor = ex === 'squat' ? 352 : 298;
+  return `<defs><linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3FAF6"/><stop offset="1" stop-color="#E1F2E8"/></linearGradient>
+    <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9E4D3"/><stop offset="1" stop-color="#E4F3EA"/></linearGradient></defs>
+    <rect width="300" height="380" fill="url(#gWall)"/><rect y="${floor}" width="300" height="${380 - floor}" fill="url(#gFloor)"/>${character(ex, dip)}`;
+}
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const t0 = performance.now(), period = EXERCISE === 'squat' ? 2600 : 2200;
+function frame(t) {
+  const k = ((t - t0) % period) / period, move = Math.max(0, (k - 0.25) / 0.75);
+  document.getElementById('guide-anim').innerHTML = guideScene(EXERCISE, reduce ? 0.5 : (1 - Math.cos(2 * Math.PI * move)) / 2);
+  if (!reduce) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
