@@ -114,6 +114,8 @@ dd { color: var(--soft); margin-top: 0.3rem; }
 .foot :focus-visible { outline-color: #fff; }
 
 .pricing { padding: 3rem var(--edge) 6rem; }
+.pricing h1 > span { display: block; }
+.pricing h1 .nw { display: inline; white-space: nowrap; }
 .lead { font-size: 1.2rem; color: var(--soft); max-width: 34rem; margin-top: 1rem; }
 .plans { display: grid; grid-template-columns: 1.35fr 1fr; margin-top: 2.5rem; align-items: end; }
 .plans section { padding: 1.75rem 2rem; background: var(--pale); border-radius: 0 24px 24px 0; }
