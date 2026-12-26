@@ -139,6 +139,9 @@ section:not(.yearly) > .amount { font-size: clamp(2rem, 4vw, 2.6rem); }
   .clock { max-width: 19rem; justify-self: center; }
   .floor { justify-content: center; }
   .notes { grid-template-columns: 1fr; }
+  .foot { flex-direction: column; align-items: center; text-align: center; }
+  .foot p:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; }
+  .foot a { margin-right: 0; }
   .morning, .screens, .asked { padding-block: 4rem; }
   .split, .asked dl { grid-template-columns: 1fr; }
   .no-footage .times { grid: auto-flow / 1fr; gap: 2.25rem; }
