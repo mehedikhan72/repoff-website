@@ -5,7 +5,7 @@ heading: Privacy policy
 description: What RepOff keeps on your phone, and the one thing that leaves it.
 permalink: /privacy/
 ---
-Last updated 26 December 2026.
+Last updated 26 December 2026. This describes RepOff for iPhone. We'll add the Android version here before it comes out.
 
 RepOff has no accounts, no ads and no server of its own. Your alarms and your video stay on your phone. One thing does leave it: a small usage report that goes to Google, described below.
 

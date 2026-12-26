@@ -5,11 +5,11 @@ heading: Support
 description: Fixes for the most common RepOff problems, and how to reach us.
 permalink: /support/
 ---
-Email [{{ site.email }}](mailto:{{ site.email }}) and say which iPhone you have and what happened. If an alarm went wrong, tell us the time it was set for.
+Email [{{ site.email }}](mailto:{{ site.email }}) and say which phone you have and what happened. If an alarm went wrong, tell us the time it was set for.
 
 ## My alarm is too quiet
 
-While RepOff isn't on screen, your iPhone sets how loud the alarm is. Open **Settings**, then **Sounds & Haptics**, and turn up **Ringtone and Alerts**. The volume buttons on the side may not change it.
+While RepOff isn't on screen, an iPhone sets how loud the alarm is. Open **Settings**, then **Sounds & Haptics**, and turn up **Ringtone and Alerts**. The volume buttons on the side may not change it.
 
 ## My alarm didn't ring
 

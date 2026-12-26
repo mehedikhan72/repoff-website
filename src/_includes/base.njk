@@ -23,14 +23,21 @@
   <header class="top">
     <a class="brand" href="/"><img src="/img/icon.svg" alt="" width="36" height="36">RepOff</a>
     <nav aria-label="Main">
+      <a href="/pricing/">Pricing</a>
       <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
+      <a href="/contact/">Contact</a>
     </nav>
   </header>
   <main id="main">{{ content | safe }}</main>
   <footer class="foot">
-    <p>RepOff, an alarm clock for iPhone.</p>
-    <p><a href="/support/">Support</a> <a href="/privacy/">Privacy</a> <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p>RepOff, the push-up alarm for iPhone and Android.</p>
+    <p><a href="/pricing/">Pricing</a> <a href="/support/">Support</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a> <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
   </footer>
+  <dialog id="soon" aria-labelledby="soon-title">
+    <h2 id="soon-title">Not out yet</h2>
+    <p>RepOff for <span id="soon-phone">iPhone and Android</span> will be available soon. This button will take you to the store when it is.</p>
+    <form method="dialog"><button>OK</button></form>
+  </dialog>
+  <script src="/js/get.js" defer></script>
 </body>
 </html>

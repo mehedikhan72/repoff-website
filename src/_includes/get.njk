@@ -1,0 +1,7 @@
+{# Store buttons. Until the addresses are in _data/site.json they open the "not out yet" message. #}
+<div class="get">
+  <a class="store" href="{{ site.appStore or '#soon' }}"{% if not site.appStore %} data-soon="iPhone"{% endif %}>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.4 5.4h3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Get it for iPhone</a>
+  <a class="store" href="{{ site.playStore or '#soon' }}"{% if not site.playStore %} data-soon="Android"{% endif %}>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="5.7" r="1.25" fill="currentColor"/></svg>Get it for Android</a>
+</div>

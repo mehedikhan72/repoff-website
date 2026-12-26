@@ -1,5 +1,9 @@
 {
   "name": "RepOff",
   "url": "https://repoff.app",
-  "email": "repoff@gmail.com"
+  "email": "repoff@gmail.com",
+  "appStore": "",
+  "playStore": "",
+  "monthly": "$4.99",
+  "yearly": "$29.99"
 }
