@@ -22,7 +22,7 @@ function show() {
   const left = GOAL - done;
   $("clock").classList.toggle("ringing", left > 0);
   $("left").textContent = left === 0 ? "Alarm off. Good morning."
-    : `${done === 0 ? "It’s ringing. " : ""}${left} push-up${left === 1 ? "" : "s"} to go.`;
+    : `${done === 0 ? "It’s ringing. " : ""}${left}\u00a0push-up${left === 1 ? "" : "s"} to go.`;
   $("rep").textContent = left === 0 ? "Ring it again" : "Do a push-up";
 }
 

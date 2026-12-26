@@ -3,28 +3,29 @@ layout: base.njk
 title: RepOff, the exercise alarm
 description: A simple alarm for iPhone and Android that keeps ringing until you do your push-ups or squats. The camera counts them, and the video never leaves your phone.
 bodyClass: home
-themeColor: "#109A52"
 ---
 <section class="scene" aria-labelledby="headline">
   <div class="sky">
     <div class="pitch">
-      <h1 id="headline">A simpler alarm that gets you up</h1>
-      <p>It rings until you’ve done your <strong>push-ups</strong> or <strong>squats</strong>, and your phone’s camera counts them. No puzzles, no ads, and it costs less than most apps like it.</p>
+      <h1 id="headline">Turn alarms off with
+        <span class="swap"><span>Push-ups</span> <span class="or">or</span> <span>Squats</span></span></h1>
+      <p class="hook">Rep it off. Never miss a morning. Get fit. Get sexy.</p>
+      <p>Your phone’s camera counts the reps. No ads, and cheaper than most apps like it.</p>
       {% include "get.njk" %}
     </div>
     <svg class="clock" id="clock" viewBox="8 14 90 62" role="img" aria-label="An alarm clock in a push-up position">
-      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+      <g fill="none" stroke="#109A52" stroke-linecap="round" stroke-linejoin="round">
         <polyline id="body" points="17,70 55,54.7" stroke-width="11"/>
         <polyline id="arm" points="55,54.7 57.4,71.2" stroke-width="8.2"/>
       </g>
       <g id="head" transform="translate(70.7 41)">
         <g id="face">
-          <g fill="#fff" stroke="#fff" stroke-width="1.55" stroke-linejoin="round">
+          <g fill="#109A52" stroke="#109A52" stroke-width="1.55" stroke-linejoin="round">
             <path transform="rotate(-38)" d="M-6.2-17.5A6.2 6.2 0 0 1 6.2-17.5Z"/>
             <path transform="rotate(38)" d="M-6.2-17.5A6.2 6.2 0 0 1 6.2-17.5Z"/>
           </g>
-          <circle r="15.5" fill="#fff"/>
-          <g fill="none" stroke="#0A7E43" stroke-linecap="round">
+          <circle r="15.5" fill="#109A52"/>
+          <g fill="none" stroke="#fff" stroke-linecap="round">
             <path d="M0 0-3.1 5.37" stroke-width="2.95"/>
             <path d="M0 0V-10.23" stroke-width="2.3"/>
           </g>
@@ -34,7 +35,7 @@ themeColor: "#109A52"
   </div>
   <div class="floor">
     <div class="try" id="try" hidden>
-      <p class="left" id="left" role="status">It’s ringing. 5 push-ups to go.</p>
+      <p class="left" id="left" role="status">It’s ringing. 5&nbsp;push-ups to go.</p>
       <button type="button" id="rep">Do a push-up</button>
     </div>
   </div>
