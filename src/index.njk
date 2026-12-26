@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: RepOff, the push-up alarm
+title: RepOff, the exercise alarm
 description: A simple alarm for iPhone and Android that keeps ringing until you do your push-ups or squats. The camera counts them, and the video never leaves your phone.
 bodyClass: home
 themeColor: "#109A52"
@@ -9,7 +9,7 @@ themeColor: "#109A52"
   <div class="sky">
     <div class="pitch">
       <h1 id="headline">A simpler alarm that gets you up</h1>
-      <p>It rings until you’ve done your push-ups or squats, and your phone’s camera counts them. No puzzles, no ads, and it costs less than most apps like it.</p>
+      <p>It rings until you’ve done your <strong>push-ups</strong> or <strong>squats</strong>, and your phone’s camera counts them. No puzzles, no ads, and it costs less than most apps like it.</p>
       {% include "get.njk" %}
     </div>
     <svg class="clock" id="clock" viewBox="8 14 90 62" role="img" aria-label="An alarm clock in a push-up position">
@@ -42,20 +42,23 @@ themeColor: "#109A52"
 
 <section class="morning">
   <h2>What 6:30 looks like</h2>
-  <div class="split">
+  <div class="split{% if not site.footage %} no-footage{% endif %}">
     <ol class="times">
       <li><time>6:30</time><div><h3>It rings</h3><p>On the lock screen, like any alarm. Stop only quiets it for a second, then RepOff picks it up again.</p></div></li>
       <li><time>6:31</time><div><h3>You stand the phone on the floor</h3><p>Lean it on something, facing you, and step back until it can see you.</p></div></li>
       <li><time>6:32</time><div><h3>You do your reps</h3><p>It counts out loud, so you never have to look at the screen. Half reps don’t count.</p></div></li>
       <li><time>6:33</time><div><h3>It’s quiet, and you’re up</h3><p>You choose how many it takes, from 1 to 50.</p></div></li>
     </ol>
+    {# Real footage goes here: one short, silent, looping clip per exercise. See README. #}
+    {%- if site.footage %}
     <div class="guide">
-      <iframe id="guide" src="/guide.html?ex=pushup" title="Animation of someone exercising in front of the phone" loading="lazy" width="300" height="380"></iframe>
+      <video id="clip" src="/video/pushup.mp4" poster="/video/pushup.webp" width="600" height="760" muted loop playsinline autoplay aria-label="Someone doing push-ups in front of a phone running RepOff"></video>
       <div class="pick" role="group" aria-label="Exercise">
         <button type="button" data-ex="pushup" aria-pressed="true">Push-ups</button>
         <button type="button" data-ex="squat" aria-pressed="false">Squats</button>
       </div>
     </div>
+    {%- endif %}
   </div>
 </section>
 

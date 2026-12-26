@@ -5,45 +5,77 @@ heading: Privacy policy
 description: What RepOff keeps on your phone, and the one thing that leaves it.
 permalink: /privacy/
 ---
-Last updated 26 December 2026. This describes RepOff for iPhone. We'll add the Android version here before it comes out.
+Last updated 26 December 2026.
 
-RepOff has no accounts, no ads and no server of its own. Your alarms and your video stay on your phone. One thing does leave it: a small usage report that goes to Google, described below.
-
-## The camera
-
-RepOff uses the front camera to count your push-ups and squats. The video is read on your phone while you exercise. It isn't saved, and it isn't sent to us or to anyone else.
+RepOff has no accounts, no ads and no server of its own. What you put in the app and what the camera sees stay on your phone. The Google library that counts your reps sends Google a small technical report.
 
 ## What stays on your phone
 
+- The camera video. It's read while you exercise, and never saved or sent.
 - Your alarms and settings
 - The name, age and gender you enter during setup
 - Your exercise history and stats
 - A short log of when alarms rang, used to find faults
 
-We can't see any of it. It may be part of your iPhone's own backup, if you have that turned on. Deleting RepOff deletes it from your phone.
+We can't see any of it. It may be part of your phone's own backup, if you have that turned on. Deleting RepOff deletes it from your phone.
 
 ## What goes to Google
 
-RepOff counts reps with MediaPipe, a library made by Google. MediaPipe sends Google reports about how it's running, and it has no setting to turn them off. We ran the same library in a test app and looked inside the reports. This is everything we found. Google doesn't publish the format, so we worked out what the numbers mean ourselves:
+RepOff counts reps with MediaPipe, a library made by Google. When your phone is online, MediaPipe sends Google a report after the camera is used, and sometimes during. RepOff can't turn this off, but it works without a connection.
 
-- **The app:** RepOff's app ID (com.mehedikhan72.repoff) and version
-- **The software:** your iOS version and the MediaPipe version
-- **The job:** that it was tracking a body in live video
-- **The time:** when the report was made, how long MediaPipe took to start, and how long it ran
-- **The speed:** how many camera frames it processed, how many it dropped, and its average and slowest time per frame
+<div class="pair">
+<section>
 
-We found **no** video, pictures, body positions, rep counts, name, age, gender, alarms, or anything that identifies you or your phone. As with any internet connection, Google does see your IP address.
+### It sends
 
-A report is about 300 bytes, the size of a couple of sentences. One is sent when the camera stops, and sometimes one more while it's running. That only happens when your phone is online. RepOff works without a connection.
+- RepOff's app ID and version
+- Your iOS version and the MediaPipe version
+- That it was tracking a body in live video
+- When it ran, for how long, and how long it took to start
+- How many camera frames it processed and dropped, and how fast
 
-The reports go to Google, not to us, and we can't see them. Google's own description is in its [MediaPipe privacy notice](https://developers.google.com/edge/mediapipe/solutions/privacy). If a new version of MediaPipe changes what is sent, we'll update this page.
+</section>
+<section>
+
+### It doesn't send
+
+- Video or pictures
+- Body positions or rep counts
+- Your name, age or gender
+- Your alarms or stats
+- An ID for you or your phone
+
+</section>
+</div>
+
+Google also sees your IP address, as any service you connect to does. The reports go only to Google, and its [MediaPipe privacy notice](https://developers.google.com/edge/mediapipe/solutions/privacy) says how it uses them.
 
 ## Permissions
 
-- **Camera:** to count your reps.
-- **Alarms and notifications:** to ring, and to tell you about your alarms and timers.
+You can change these at any time in your phone's settings.
 
-You can change these at any time in your iPhone's Settings.
+<div class="pair">
+<section>
+
+### iPhone
+
+- **Camera:** to count your reps.
+- **Notifications:** to tell you about your alarms and timers.
+- **Alarms:** to ring on the lock screen, even if RepOff is closed.
+- **Time Sensitive notifications:** to get through Focus.
+- **Live Activities:** to show your alarm on the lock screen.
+
+RepOff also uses the motion sensors, which need no permission, to tell when the phone is standing on the floor.
+
+</section>
+<section>
+
+### Android
+
+RepOff for Android isn't out yet. Its permissions will be listed here when it is.
+
+</section>
+</div>
 
 ## If you email us
 
