@@ -87,7 +87,7 @@ Every email has a link to unsubscribe. That stops the emails. To have your addre
 
 ## If you email us
 
-We get your address and whatever you write, and use them only to answer you. Ask, and we'll delete the conversation.
+We get your address and whatever you write, and use them only to answer you. Mail to {{ site.email }} is forwarded by Namecheap, the company our domain is registered with, to a Gmail inbox run by Google. Ask, and we'll delete the conversation.
 
 ## This website
 
