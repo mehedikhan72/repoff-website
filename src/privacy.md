@@ -15,9 +15,12 @@ The RepOff app has no accounts, no ads and no server of its own. What you put in
 - Your alarms and settings
 - The name you enter during setup
 - Your exercise history and stats
+- Which plan you have and when it renews
 - A short log of when alarms rang, used to find faults
 
 We can't see any of it. It may be part of your phone's own backup, if you have that turned on. Deleting RepOff deletes it from your phone.
+
+When you subscribe, you pay through Apple or Google. We never see your card.
 
 ## What goes to Google
 
@@ -60,7 +63,7 @@ You can change these at any time in your phone's settings.
 ### iPhone
 
 - **Camera:** to count your reps.
-- **Notifications:** to tell you about your alarms and timers.
+- **Notifications:** to tell you about your alarms, timers, bedtime and plan.
 - **Alarms:** to ring on the lock screen, even if RepOff is closed.
 - **Time Sensitive notifications:** to get through Focus.
 - **Live Activities:** to show your alarm on the lock screen.
@@ -72,7 +75,7 @@ RepOff also uses the motion sensors, which need no permission, to tell when the 
 
 ### Android
 
-RepOff for Android isn't out yet. Its permissions will be listed here when it is.
+RepOff isn't out yet. Android's permissions will be listed here when that version is ready.
 
 </section>
 </div>
@@ -91,7 +94,7 @@ We get your address and whatever you write, and use them only to answer you. Mai
 
 ## This website
 
-Our pages set no cookies and have no analytics. If you join the waitlist and Kit asks for one more step, or takes you to a page of its own, Kit and the services it uses there may set cookies. The company that hosts it may keep ordinary server logs, which include IP addresses.
+Our pages set no cookies and have no analytics. If you join the waitlist and Kit asks for one more step, or takes you to a page of its own, Kit and the services it uses there may set cookies. The company that hosts our website may keep ordinary server logs, which include IP addresses.
 
 ## Changes and questions
 

@@ -36,6 +36,15 @@ subscriber.
   waitlist for the other phone. With both filled in, the waitlist is gone:
   update the privacy page then.
 
+## At launch
+
+The footer, the pricing page's "isn't out yet" line and the waitlist follow the
+store links in `site.json`. These are plain text, so change them by hand:
+
+- `index.njk`: the description ("Coming to iPhone and Android") and "Will it
+  work on my phone?" ("Android comes later")
+- `privacy.md`: the Android permissions card ("RepOff isn't out yet")
+
 ## The film
 
 `src/video/film.mp4` is the promo film without its end card (the page already

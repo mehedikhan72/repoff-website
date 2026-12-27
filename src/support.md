@@ -9,13 +9,14 @@ Email [{{ site.email }}](mailto:{{ site.email }}) and say which phone you have a
 
 ## My alarm is too quiet
 
-While RepOff isn't on screen, an iPhone sets how loud the alarm is. Open **Settings**, then **Sounds & Haptics**, and turn up **Ringtone and Alerts**. The volume buttons on the side may not change it.
+While RepOff isn't on screen, an iPhone sets how loud the alarm is. Open **Settings**, then **Sounds & Haptics**, turn up **Ringtone and Alerts**, and set **Haptics** to **Always Play**. The volume buttons on the side may not change the alarm's volume.
 
 ## My alarm didn't ring
 
 - Check that the alarm is switched on in RepOff, and that the day isn't skipped.
+- Check your plan is still active: in RepOff, open **Settings** and look at **Plan**. **Restore purchase** is there too.
 - In RepOff, open **Settings** and look at **Alarm health check**. Tap **Fix** next to anything that's off.
-- Leave RepOff open in the background overnight. If you swipe it away, your iPhone still rings the alarm, but RepOff can't ring again after you press Stop.
+- Leave RepOff open in the background overnight if you can. If you swipe it away, the alarm still rings, and still starts again if you press Stop on the lock screen.
 
 ## It isn't counting my reps
 
@@ -29,4 +30,4 @@ When the alarm is ringing, tap **Can't exercise?** and type the emergency code s
 
 ## How do I delete my data?
 
-Delete the app. Everything the app saved was on your phone. If you joined the waitlist, email us and we'll delete your address. The [privacy policy](/privacy/) says more.
+Cancel your plan first: deleting the app doesn't stop it. Then delete the app. Everything the app saved was on your phone. If you joined the waitlist, email us and we'll delete your address. The [privacy policy](/privacy/) says more.

@@ -10,7 +10,8 @@
         <legend>Your phone</legend>
         <label><input type="radio" name="fields[device]" value="iPhone" required><span>iPhone</span></label>
         <label><input type="radio" name="fields[device]" value="Android" required><span>Android</span></label>
-      </fieldset>{% else %}<input type="hidden" name="fields[device]" value="{% if site.appStore %}Android{% else %}iPhone{% endif %}">{% endif %}
+      </fieldset>
+      <p class="fine">On iPhone, you’ll need iOS 26 or newer.</p>{% else %}<input type="hidden" name="fields[device]" value="{% if site.appStore %}Android{% else %}iPhone{% endif %}">{% endif %}
       <label class="quiet" for="email">Email</label>
       <input id="email" type="email" name="email_address" autocomplete="email" autocapitalize="off" placeholder="you@example.com" required>
       <p class="wrong" id="wrong" role="alert"></p>

@@ -1,17 +1,17 @@
 ---
 layout: base.njk
 title: Pricing, RepOff
-description: Yearly is $29.99 with seven days free. Monthly is $4.99, paid today. Everything is included in both.
+description: Yearly is $29.99 with seven days free if you’re new. Monthly is $4.99, paid today. Everything is included in both.
 permalink: /pricing/
 ---
 <div class="pricing">
   <h1><span>Pay yearly, with <span class="nw">7 days free.</span></span> <span>Or pay monthly.</span></h1>
-  <p class="lead">Both plans include everything in RepOff. There are no ads, nothing else to buy and no free version.</p>
+  <p class="lead">Both plans include everything in RepOff. There are no ads, nothing else to buy and no free version.{% if not (site.appStore or site.playStore) %} RepOff isn’t out yet. These will be the prices.{% endif %}</p>
   <div class="plans">
     <section class="yearly">
       <h2>Yearly</h2>
       <p class="amount">{{ site.yearly }}<span> a year</span></p>
-      <p><strong>7 days free. Nothing to pay today.</strong> You confirm up front, and {{ site.yearly }} is charged when the seven days end unless you cancel first.</p>
+      <p><strong>7 days free if you’re new. Nothing to pay today.</strong> You confirm up front, and {{ site.yearly }} is charged when the seven days end unless you cancel first.</p>
       <p>That’s about $2.50 a month, half of what paying monthly comes to.</p>
     </section>
     <section>
@@ -22,7 +22,7 @@ permalink: /pricing/
   </div>
   {% include "get.njk" %}
   <dl class="notes">
-    <div><dt>When do I pay?</dt><dd>Yearly: when the seven free days are over. Cancel at least a day before that and you pay nothing. Monthly: right away, when you subscribe.</dd></div>
+    <div><dt>When do I pay?</dt><dd>Yearly, if you’re new: when the seven free days are over. Cancel at least a day before that and you pay nothing. Monthly, or if you’re not new: right away, when you subscribe.</dd></div>
     <div><dt>How do I cancel?</dt><dd>In your phone’s App Store or Google Play subscriptions, at any time. You keep RepOff until the period you paid for ends.</dd></div>
     <div><dt>Is it the same price everywhere?</dt><dd>These are US prices. The store shows the price for your country before you agree to anything.</dd></div>
   </dl>
