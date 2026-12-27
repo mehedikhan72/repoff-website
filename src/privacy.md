@@ -2,12 +2,12 @@
 layout: page.njk
 title: Privacy policy, RepOff
 heading: Privacy policy
-description: What RepOff keeps on your phone, and the one thing that leaves it.
+description: What the RepOff app keeps on your phone, what it sends, and what the waitlist on this website collects.
 permalink: /privacy/
 ---
-Last updated 26 December 2026.
+Last updated 28 December 2026.
 
-RepOff has no accounts, no ads and no server of its own. What you put in the app and what the camera sees stay on your phone. The Google library that counts your reps sends Google a small technical report.
+The RepOff app has no accounts, no ads and no server of its own. What you put in the app and what the camera sees stay on your phone. The Google library that counts your reps sends Google a small technical report. The [waitlist](#waitlist) on this website is separate: if you join it, your email address goes to Kit, a company that sends email for us.
 
 ## What stays on your phone
 
@@ -77,13 +77,21 @@ RepOff for Android isn't out yet. Its permissions will be listed here when it is
 </section>
 </div>
 
+<h2 id="waitlist">The waitlist</h2>
+
+If you join, we collect your email address and whether you use an iPhone or Android. We use them to thank you for joining, to tell you when RepOff is ready, to send you any waitlist offer, and now and then to send news about RepOff.
+
+[Kit](https://kit.com) keeps the list and sends the emails for us, so what you type into the form goes to Kit. Kit's [privacy policy](https://kit.com/privacy) says more about the company. It also sees your IP address and which browser you use, and may work out roughly where you are from the IP address. By default, Kit records whether you open our emails and which links you click, and we can see that.
+
+Every email has a link to unsubscribe. That stops the emails. To have your address deleted from the list, email us.
+
 ## If you email us
 
 We get your address and whatever you write, and use them only to answer you. Ask, and we'll delete the conversation.
 
 ## This website
 
-It has no cookies and no analytics. The company that hosts it may keep ordinary server logs, which include IP addresses.
+Our pages set no cookies and have no analytics. If you join the waitlist and Kit asks for one more step, or takes you to a page of its own, Kit and the services it uses there may set cookies. The company that hosts it may keep ordinary server logs, which include IP addresses.
 
 ## Changes and questions
 

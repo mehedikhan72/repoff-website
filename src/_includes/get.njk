@@ -1,7 +1,11 @@
-{# Store buttons. Until the addresses are in _data/site.json they open the "not out yet" message. #}
+{# A store button for each store address in _data/site.json. While one is missing, the waitlist button (join.njk). #}
+{% set waiting = not (site.appStore and site.playStore) %}
+{% set neither = not (site.appStore or site.playStore) %}
 <div class="get">
-  <a class="store" href="{{ site.appStore or '#soon' }}"{% if not site.appStore %} data-soon="iPhone"{% endif %}>
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.4 5.4h3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Get it for iPhone</a>
-  <a class="store" href="{{ site.playStore or '#soon' }}"{% if not site.playStore %} data-soon="Android"{% endif %}>
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="5.7" r="1.25" fill="currentColor"/></svg>Get it for Android</a>
+  {% if site.appStore %}<a class="store" href="{{ site.appStore }}">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.4 5.4h3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Get it for iPhone</a>{% endif %}
+  {% if site.playStore %}<a class="store" href="{{ site.playStore }}">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="5.7" r="1.25" fill="currentColor"/></svg>Get it for Android</a>{% endif %}
+  {% if waiting %}<a class="store{% if neither %} big{% endif %}" href="{% if page.url != '/' %}/{% endif %}#join">Join the waitlist{% if site.appStore %} for Android{% elif site.playStore %} for iPhone{% endif %}</a>{% endif %}
 </div>
+{% if waiting and site.waitlistDiscount %}<p class="offer">Join the waitlist and get {{ site.waitlistDiscount }} off your first year of the yearly plan.</p>{% endif %}

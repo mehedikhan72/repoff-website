@@ -9,14 +9,32 @@ The RepOff website: plain HTML built with [Eleventy](https://www.11ty.dev).
 - `src/index.njk` front page; `src/pricing.njk`; `src/support.md`,
   `src/contact.md`, `src/privacy.md`
 - `src/_data/site.json` address, contact email, prices, and the App Store and
-  Google Play links. While a link is empty, its button says "Not out yet".
+  Google Play links, and the waitlist's offer and Kit address (see below).
 - `src/js/clock.js` the clock in the header that does push-ups
 - `src/js/film.js` play, pause and sound for the film
+- `src/js/waitlist.js` sends the waitlist form without leaving the page
 - `src/img/share.png` the picture shown when someone shares the link. It's
-  drawn by hand from the header: redo it if the header changes.
+  drawn by hand from the header, in the heading font: redo it if the header or
+  the fonts change.
+- `src/fonts/` Barlow Condensed (800 italic, headings) and Barlow (400 and 700,
+  text), Latin only, from the `@fontsource` packages. Licence beside them.
 - App screenshots: `src/img/*.webp`, from the simulator with `-demoData`
 
-The privacy page must match what the app does: see `ios/docs/app-store.md`.
+The privacy page must match what the app does (see `ios/docs/app-store.md`) and
+what the waitlist collects.
+
+## The waitlist
+
+The form is `src/_includes/join.njk`, after the film. Kit (kit.com) keeps the
+addresses and sends the emails: the form posts `email_address` and
+`fields[device]` (`iPhone` or `Android`) to `waitlistForm` in `site.json`, and
+none of Kit's script or CSS is loaded. Testing it for real adds a real
+subscriber.
+
+- `waitlistDiscount` is the offer ("20%"). Empty it to drop the offer line.
+- Filling in one store link puts that store's button in the hero and leaves the
+  waitlist for the other phone. With both filled in, the waitlist is gone:
+  update the privacy page then.
 
 ## The film
 

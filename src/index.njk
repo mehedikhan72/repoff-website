@@ -59,6 +59,8 @@ bodyClass: home
   </ol>
 </section>
 
+{% if not (site.appStore and site.playStore) %}{% include "join.njk" %}{% endif %}
+
 <section class="screens">
   <figure>
     <figcaption><h2>Pick the reps for each alarm</h2><p>Twenty push-ups for gym days, fifteen squats at the weekend. Repeat it, skip a day, or change just tomorrow.</p></figcaption>

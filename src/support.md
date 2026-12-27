@@ -29,4 +29,4 @@ When the alarm is ringing, tap **Can't exercise?** and type the emergency code s
 
 ## How do I delete my data?
 
-Delete the app. Everything RepOff saved was on your phone. The [privacy policy](/privacy/) says more.
+Delete the app. Everything the app saved was on your phone. If you joined the waitlist, email us and we'll delete your address. The [privacy policy](/privacy/) says more.

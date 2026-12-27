@@ -1,0 +1,34 @@
+{# The waitlist. Kit keeps the addresses; without JavaScript this is a plain form post to it. js/waitlist.js sends it in place. #}
+<section class="join" id="join" tabindex="-1" aria-labelledby="join-title">
+  <div class="ask">
+    <h2 id="join-title">Be first to rep it off</h2>
+    {% if site.waitlistDiscount %}<p>Join the waitlist and get {{ site.waitlistDiscount }} off your first year of the yearly plan.</p>{% endif %}
+  </div>
+  <div class="wait" id="wait">
+    <form action="{{ site.waitlistForm }}" method="post">
+      {% if not (site.appStore or site.playStore) %}<fieldset class="phones">
+        <legend>Your phone</legend>
+        <label><input type="radio" name="fields[device]" value="iPhone" required><span>iPhone</span></label>
+        <label><input type="radio" name="fields[device]" value="Android" required><span>Android</span></label>
+      </fieldset>{% else %}<input type="hidden" name="fields[device]" value="{% if site.appStore %}Android{% else %}iPhone{% endif %}">{% endif %}
+      <label class="quiet" for="email">Email</label>
+      <input id="email" type="email" name="email_address" autocomplete="email" autocapitalize="off" placeholder="you@example.com" required>
+      <p class="wrong" id="wrong" role="alert"></p>
+      <button>Join the waitlist</button>
+      <p class="fine">We’ll email you when RepOff is ready, and now and then with news. Unsubscribe any time. <a href="/privacy/#waitlist">Privacy</a></p>
+      <p class="kit"><a href="https://kit.com" target="_blank" rel="noopener">Built with Kit</a></p>
+    </form>
+    <div class="step" hidden>
+      <h3 tabindex="-1">One more step</h3>
+      <p></p>
+      <iframe title="Kit’s extra step"></iframe>
+      <p class="fine"><a target="_blank" rel="noopener">Nothing to see? Open it in a new tab</a></p>
+      <button type="button">Back to the form</button>
+    </div>
+    <div class="done" role="status" tabindex="-1" hidden>
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m6.5 12.5 3.6 3.6 7.4-7.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><h3>You’re on the list.</h3><p>We’ll email you when RepOff is ready for your <span>phone</span>.</p></div>
+    </div>
+  </div>
+</section>
+<script src="/js/waitlist.js" defer></script>

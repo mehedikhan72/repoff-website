@@ -1,4 +1,6 @@
-@font-face { font-family: Rounded; src: url(/fonts/rounded-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Barlow; src: url(/fonts/barlow-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Barlow; src: url(/fonts/barlow-700.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url(/fonts/barlow-condensed-800-italic.woff2) format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
 
 /* Colours are the app's own (ios/App/.../Theme). */
 :root {
@@ -6,14 +8,16 @@
   --green: #0a7e43; --mint: #e2f4e9; --sun: #ffd977; --dawn: #fff6da; --pale: #f3f8f4; --line: #d8e5dc;
   --ink: #0d1f15; --soft: #56695d;
   --edge: max(1.25rem, calc((100vw - 68rem) / 2));
+  --head: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: Barlow, -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; }
-body { min-height: 100svh; display: flex; flex-direction: column; font: 1.125rem/1.55 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
-h1, h2, h3, .brand, time, .left { font-family: Rounded, ui-rounded, system-ui, sans-serif; font-weight: 800; }
-h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
-h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
-h3 { font-size: 1.35rem; line-height: 1.25; text-wrap: balance; }
+html { -webkit-text-size-adjust: 100%; font-synthesis: none; }
+body { min-height: 100svh; display: flex; flex-direction: column; font: 1.18rem/1.5 var(--body); color: var(--ink); background: #fff; }
+h1, h2, h3, .brand, time, .left { font-family: var(--head); font-weight: 800; font-style: italic; }
+h1 { font-size: clamp(2.95rem, 5.9vw, 4.72rem); line-height: 0.98; letter-spacing: -0.005em; text-wrap: balance; }
+h2 { font-size: clamp(2.32rem, 4.4vw, 3.36rem); line-height: 1.04; letter-spacing: 0; text-wrap: balance; }
+h3 { font-size: 1.62rem; line-height: 1.25; text-wrap: balance; }
 p, dd { text-wrap: pretty; }
 a { color: var(--green); text-underline-offset: 0.2em; }
 main { flex: 1; }
@@ -28,14 +32,14 @@ button { font: inherit; cursor: pointer; }
 .top nav a { font-weight: 700; }
 .top a { color: inherit; text-decoration: none; }
 .top nav a:hover, .foot a:hover { text-decoration: underline; }
-.brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.4rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.68rem; }
 
 /* The front page: the logo's clock on its floor, with the sun coming up behind it. */
 .sky { background: linear-gradient(#fff 30%, var(--dawn)); padding: 1.5rem var(--edge) 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem 2rem; }
 .pitch { align-self: center; padding-bottom: 2.5rem; }
-.pitch h1 { font-size: clamp(1.6rem, 2.7vw, 2.3rem); }
+.pitch h1 { font-size: clamp(1.92rem, 3.24vw, 2.76rem); }
 /* One word at a time. The hidden one stays in the text for screen readers. */
-.swap { display: grid; margin-top: 0.04em; font-size: clamp(5rem, 8.6vw, 7.8rem); line-height: 1.12; letter-spacing: -0.035em; color: var(--green); white-space: nowrap; }
+.swap { display: grid; margin-top: 0.04em; font-size: clamp(6.6rem, 11.35vw, 10.3rem); line-height: 1.12; letter-spacing: -0.01em; padding-inline-end: 0.08em; color: var(--green); white-space: nowrap; }
 .swap span { grid-area: 1 / 1; animation: swap 5s infinite both; }
 .swap span:last-child { animation-delay: -2.5s; }
 .swap .or { opacity: 0; animation: none; }
@@ -50,13 +54,13 @@ button { font: inherit; cursor: pointer; }
   .swap span, .swap .or { animation: none; opacity: 1; }
 }
 .pitch p { font-size: 1.125rem; line-height: 1.45; max-width: 40rem; margin-top: 1rem; color: var(--soft); text-wrap: balance; }
-.pitch p.hook { font: 800 min(1.4rem, 3.5vw)/1.25 Rounded, ui-rounded, sans-serif; margin-top: 0.9rem; color: var(--ink); white-space: nowrap; }
+.pitch p.hook { font: italic 800 min(1.79rem, 4.48vw)/1.25 var(--head); margin-top: 0.9rem; color: var(--ink); white-space: nowrap; }
 .pitch p + p { margin-top: 0.4rem; }
 .clock { background: radial-gradient(50% 72.6% at 50% 100%, var(--sun) 99.4%, transparent); width: 100%; align-self: end; margin-bottom: -0.35%; overflow: visible; }
 .floor { background: var(--mint); padding: 1rem var(--edge); display: flex; align-items: center; justify-content: flex-end; min-height: 5rem; }
 .try { display: flex; align-items: center; gap: 1.5rem; }
 .try[hidden] { display: none; }
-.left { font-size: 1.25rem; }
+.left { font-size: 1.43rem; }
 .try button { background: none; color: var(--green); font-weight: 700; border: 2px solid var(--green); border-radius: 14px; min-height: 2.9rem; padding: 0 1.3rem; white-space: nowrap; touch-action: manipulation; }
 .try button:active { background: var(--green); color: #fff; }
 
@@ -64,11 +68,40 @@ button { font: inherit; cursor: pointer; }
 .store { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0 1.3rem 0 1.1rem; border-radius: 16px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .store:active { background: var(--floor); }
 
-dialog { margin: auto; width: min(26rem, calc(100vw - 2.5rem)); border: 0; border-radius: 24px; padding: 1.75rem; color: var(--ink); }
-dialog::backdrop { background: rgb(7 92 49 / 0.7); }
-dialog h2 { font-size: 1.7rem; }
-dialog p { margin: 0.6rem 0 1.4rem; }
-dialog button { width: 100%; min-height: 3.25rem; border: 0; border-radius: 16px; background: var(--green); color: #fff; font-weight: 700; }
+.store.big { min-width: min(100%, 17rem); flex: 0 1 auto; font-size: 1.125rem; padding: 0 1.6rem; }
+.offer, .pitch p.offer { font-size: 1rem; margin-top: 0.6rem; color: var(--ink); }
+
+/* The waitlist, after the film. */
+.join { background: linear-gradient(#fff, var(--dawn) 45%, var(--sun)); padding: 5rem var(--edge); display: grid; grid-template-columns: 1fr minmax(0, 27rem); gap: 2rem 4rem; align-items: center; }
+.join:focus { outline: none; } /* it's only where the hero button lands */
+.ask p { margin-top: 0.8rem; max-width: 26rem; font-size: 1.25rem; }
+.wait { background: #fff; border-radius: 28px; padding: 1.5rem; box-shadow: 0 0 0 1px var(--line); }
+.wait form, .step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.wait [hidden] { display: none; }
+.phones { border: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.phones legend, .quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.phones label { position: relative; }
+.phones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.phones span { display: grid; place-items: center; min-height: 3rem; border: 2px solid var(--line); border-radius: 14px; background: #fff; font-weight: 700; pointer-events: none; }
+.phones input:checked + span { border-color: var(--green); background: var(--mint); color: var(--floor); box-shadow: inset 0 0 0 1px var(--green); }
+.phones input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.wait input[type="email"] { width: 100%; min-height: 3.25rem; padding: 0 1rem; font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 14px; }
+.wait input[aria-invalid], .phones:has([aria-invalid]) span { border-color: #a3321f; }
+.wrong { font-size: 1rem; line-height: 1.4; font-weight: 700; color: #a3321f; }
+.wrong:empty { position: absolute; } /* stays in the page, so it's announced when it fills */
+.wait button { min-height: 3.25rem; border: 0; border-radius: 16px; background: var(--green); color: #fff; font-weight: 700; touch-action: manipulation; }
+.wait button:active { background: var(--floor); }
+.wait button[aria-disabled="true"] { background: var(--floor); cursor: progress; }
+.fine { font-size: 0.875rem; line-height: 1.4; color: var(--soft); }
+.kit { font-size: 0.75rem; }
+.kit a { color: var(--soft); }
+.step iframe { width: 100%; max-width: 100%; height: 26rem; border: 0; }
+.step button, .step button:active { background: none; color: var(--green); border: 2px solid var(--green); }
+.done { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.5rem; color: var(--green); }
+.done svg { flex: none; }
+.done h3, .done p { color: var(--ink); }
+.done p { margin-top: 0.3rem; }
+
 @media (prefers-reduced-motion: no-preference) {
   .ringing #face { animation: ring 2.4s linear infinite; }
 }
@@ -95,7 +128,7 @@ dialog button { width: 100%; min-height: 3.25rem; border: 0; border-radius: 16px
 .times { list-style: none; padding: 0; display: grid; gap: 2.25rem; align-content: start; }
 .times li { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; }
 .times p { color: var(--soft); max-width: 30rem; margin-top: 0.3rem; }
-time { font-size: 2.35rem; line-height: 1; letter-spacing: -0.02em; color: var(--green); font-variant-numeric: tabular-nums; }
+time { font-size: 2.82rem; line-height: 1; letter-spacing: 0; color: var(--green); font-variant-numeric: tabular-nums; }
 
 .screens { background: var(--pale); padding: 6rem var(--edge) 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 5rem; }
 /* Phones stand on the bottom edge, cut off below what matters. */
@@ -116,21 +149,22 @@ dd { color: var(--soft); margin-top: 0.3rem; }
 .pricing { padding: 3rem var(--edge) 6rem; }
 .pricing h1 > span { display: block; }
 .pricing h1 .nw { display: inline; white-space: nowrap; }
+.pricing .get + .offer { max-width: 34rem; }
 .lead { font-size: 1.2rem; color: var(--soft); max-width: 34rem; margin-top: 1rem; }
 .plans { display: grid; grid-template-columns: 1.35fr 1fr; margin-top: 2.5rem; align-items: end; }
 .plans section { padding: 1.75rem 2rem; background: var(--pale); border-radius: 0 24px 24px 0; }
 .plans .yearly { background: var(--floor); color: #fff; padding: 2.5rem 2rem; border-radius: 24px 24px 0 24px; }
-.plans h2 { font-size: 1.35rem; letter-spacing: 0; }
-.amount { font: 800 clamp(2.4rem, 6vw, 4rem)/1.1 Rounded, ui-rounded, sans-serif; letter-spacing: -0.03em; margin: 0.4rem 0 0.6rem; }
-section:not(.yearly) > .amount { font-size: clamp(2rem, 4vw, 2.6rem); }
-.amount span { font: 600 1.125rem/1 system-ui, sans-serif; letter-spacing: 0; }
+.plans h2 { font-size: 1.75rem; letter-spacing: 0; }
+.amount { font: italic 800 clamp(2.83rem, 7.08vw, 4.72rem)/1.1 var(--head); font-variant-numeric: lining-nums; letter-spacing: -0.005em; margin: 0.4rem 0 0.6rem; }
+section:not(.yearly) > .amount { font-size: clamp(2.36rem, 4.72vw, 3.07rem); }
+.amount span { font: normal 600 1.125rem/1 var(--body); letter-spacing: 0; }
 .notes { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; }
 
 /* Support, Contact, Privacy, 404 */
 .page { padding: 3rem var(--edge) 6rem; }
 .page > * { max-width: 42rem; }
-.page h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); margin-bottom: 1.5rem; }
-.page h2 { font-size: 1.5rem; margin: 2.5rem 0 0.6rem; }
+.page h1 { font-size: clamp(2.71rem, 5.9vw, 4rem); margin-bottom: 1.5rem; }
+.page h2 { font-size: 1.83rem; margin: 2.5rem 0 0.6rem; }
 .page p + p, .page ul, .page ul + p { margin-top: 0.8rem; }
 .page li + li { margin-top: 0.4rem; }
 .page a { overflow-wrap: anywhere; }
@@ -141,7 +175,7 @@ section:not(.yearly) > .amount { font-size: clamp(2rem, 4vw, 2.6rem); }
 
 @media (max-width: 52rem) {
   .sky { grid-template-columns: 1fr; padding-top: 1rem; }
-  .swap { font-size: min(19vw, 7rem); }
+  .swap { font-size: min(25vw, 9.24rem); }
   .pitch { padding-bottom: 0; align-self: start; }
   .pitch p { font-size: 1.125rem; }
   .clock { max-width: 19rem; justify-self: center; }
@@ -154,8 +188,11 @@ section:not(.yearly) > .amount { font-size: clamp(2rem, 4vw, 2.6rem); }
   .asked dl { grid-template-columns: 1fr; }
   .page .pair { grid-template-columns: 1fr; }
   .times li { grid-template-columns: 5.5rem 1fr; }
-  time { font-size: 1.8rem; }
+  time { font-size: 2.16rem; }
   .screens { padding-bottom: 0; gap: 3rem 2rem; }
+  .join { grid-template-columns: minmax(0, 1fr); padding-block: 3.5rem; }
+  .wait { width: 100%; max-width: 27rem; margin-inline: auto; }
+  .pitch .store.big { flex: 1; }
 }
 @media (max-width: 38rem) {
   .screens, .plans { grid-template-columns: 1fr; }
@@ -168,6 +205,7 @@ section:not(.yearly) > .amount { font-size: clamp(2rem, 4vw, 2.6rem); }
   .get { gap: 0.6rem; }
   .get .store { flex: 1 1 9.5rem; padding: 0 0.5rem; font-size: 1rem; }
   .get svg { display: none; }
+  .get .store.big { font-size: 1.125rem; }
   .try { width: 100%; justify-content: space-between; gap: 0.75rem; }
   .left { font-size: 1.05rem; line-height: 1.3; text-wrap: balance; }
   .try button { padding: 0 1rem; }

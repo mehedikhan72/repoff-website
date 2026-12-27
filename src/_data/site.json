@@ -5,5 +5,7 @@
   "appStore": "",
   "playStore": "",
   "monthly": "$4.99",
-  "yearly": "$29.99"
+  "yearly": "$29.99",
+  "waitlistDiscount": "20%",
+  "waitlistForm": "https://app.kit.com/forms/10390238/subscriptions"
 }
