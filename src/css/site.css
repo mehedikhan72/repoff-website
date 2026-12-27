@@ -150,7 +150,8 @@ figure img { width: min(100%, 22rem); aspect-ratio: 720 / 1032; height: auto; ob
 figcaption p { color: var(--soft); max-width: 28rem; margin-top: 0.6rem; }
 
 .asked { padding: 6rem var(--edge); }
-.asked dl { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 5rem; }
+.asked .cols { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 5rem; }
+.asked dl { display: grid; gap: 2.5rem; align-content: start; }
 dt { font-weight: 700; }
 dd { color: var(--soft); margin-top: 0.3rem; }
 
@@ -198,7 +199,7 @@ section:not(.yearly) > .amount { font-size: clamp(2.36rem, 4.72vw, 3.07rem); }
   .foot p:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; }
   .foot a { margin-right: 0; }
   .morning, .screens, .asked { padding-block: 4rem; }
-  .asked dl { grid-template-columns: 1fr; }
+  .asked .cols { grid-template-columns: 1fr; }
   .page .pair { grid-template-columns: 1fr; }
   .times li { grid-template-columns: 5.5rem 1fr; }
   time { font-size: 2.16rem; }
