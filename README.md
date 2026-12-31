@@ -45,6 +45,16 @@ store links in `site.json`. These are plain text, so change them by hand:
   work on my phone?" ("Android comes later")
 - `privacy.md`: the Android permissions card ("RepOff isn't out yet")
 
+Also when the apps are live: replace the hero's waitlist button with two large
+buttons side by side, App Store and Google Play, using the official badges with
+their logos, each linking to its store page. They replace the "Get it for
+iPhone" and "Get it for Android" buttons that `get.njk` shows once a link is
+filled in. Not before then: Apple licenses its badge only for apps available for
+download on the App Store and forbids the standalone Apple logo, and Google
+forbids its Play icon in marketing outside its own artwork.
+([Apple](https://developer.apple.com/app-store/marketing/guidelines/),
+[Google](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/))
+
 ## The film
 
 `src/video/film.mp4` is the promo film without its end card (the page already
