@@ -169,6 +169,8 @@ dd { color: var(--soft); margin-top: 0.3rem; }
 .plans section { padding: 1.75rem 2rem; background: var(--pale); border-radius: 0 24px 24px 0; }
 .plans .yearly { background: var(--floor); color: #fff; padding: 2.5rem 2rem; border-radius: 24px 24px 0 24px; }
 .plans h2 { font-size: 1.75rem; letter-spacing: 0; }
+.yearly h2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.save { background: var(--sun); color: var(--ink); padding: 0.4rem 0.9rem 0.45rem; border-radius: 999px; line-height: 1; white-space: nowrap; }
 .amount { font: italic 800 clamp(2.83rem, 7.08vw, 4.72rem)/1.1 var(--head); font-variant-numeric: lining-nums; letter-spacing: -0.005em; margin: 0.4rem 0 0.6rem; }
 section:not(.yearly) > .amount { font-size: clamp(2.36rem, 4.72vw, 3.07rem); }
 .amount span { font: normal 600 1.125rem/1 var(--body); letter-spacing: 0; }
