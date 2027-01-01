@@ -23,6 +23,10 @@ While RepOff isn't on screen, an iPhone sets how loud the alarm is. Open **Setti
 - Stand the phone upright on the floor, leaning on something, with the screen facing you.
 - Step back until the camera can see you, and turn on a light.
 - Go all the way down and all the way up.
+- Finish the set the way you started it: same spot, same angle to the phone.
+- For squats, stand up straight each time. For push-ups, keep your hands in the same place and straighten your arms each time.
+
+If a rep isn't counted, moving or turning partway through can be the reason.
 
 ## I can't exercise today
 
